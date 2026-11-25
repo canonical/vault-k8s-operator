@@ -7,10 +7,10 @@ on:
     forks: ["*"]
 if: github.event.pull_request.merged == true
 engine: copilot
+max-ai-credits: 500
 permissions:
   contents: read
   pull-requests: read
-  copilot-requests: write
 checkout:
   ref: release-1.19
   fetch: [main, release-1.19]
@@ -56,6 +56,12 @@ an applicable workflow change, explain what a maintainer should backport
 manually in the draft PR. For dependency manifest or lockfile changes, include
 only those required for the adapted code; the protected-file review gate will
 flag them.
+
+Do not add, remove, or change Ubuntu bases, supported platforms, or architectures
+in a backport PR. Preserve the target branch's existing build and runtime
+platform configuration. Omit those changes from mixed PRs and explain the
+omissions in the draft PR. Do not backport changes that require modifying those
+settings. If no eligible changes remain, produce no PR.
 
 If no change is needed, produce no PR. Otherwise use `create_pull_request` for
 one draft PR against `release-1.19`. The title after the configured prefix should
