@@ -41,6 +41,13 @@ jobs:
       fail-fast: false
       matrix:
         suite: ${{ fromJSON(needs.integration-matrix.outputs.suites) }}
+        base: ["24.04", "26.04"]
+        # These tests refresh older revisions, which are only available on 24.04.
+        exclude:
+          - suite: test_upgrade_first.py
+            base: "26.04"
+          - suite: test_upgrade_latest.py
+            base: "26.04"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -70,9 +77,13 @@ jobs:
       - name: Get Charm Path
         id: charm-path
         working-directory: ${{ inputs.path }}
+        env:
+          BASE: ${{ matrix.base }}
         run: |
-          VAULT_CHARM=$(ls built/*.charm | grep -v kv-requirer | head -1)
-          KV_CHARM=$(ls built/*kv-requirer*.charm | head -1)
+          VAULT_CHARM="built/vault_ubuntu@${BASE}-amd64.charm"
+          KV_CHARM="built/vault-kv-requirer_ubuntu@${BASE}-amd64.charm"
+          test -f "$VAULT_CHARM"
+          test -f "$KV_CHARM"
           echo "vault-charm=${VAULT_CHARM}" >> "$GITHUB_OUTPUT"
           echo "kv-charm=${KV_CHARM}" >> "$GITHUB_OUTPUT"
       - name: Install TLS proxy for backup tests
@@ -153,18 +164,19 @@ jobs:
           tox -e integration -- \
             --charm_path=${{ steps.charm-path.outputs.vault-charm }} \
             --kv_requirer_charm_path=${{ steps.charm-path.outputs.kv-charm }} \
+            --charm_base=ubuntu@${{ matrix.base }} \
             -k "${{ matrix.suite }}"
       - name: Archive charmcraft logs
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: charmcraft-logs-${{ matrix.suite }}
+          name: charmcraft-logs-${{ matrix.base }}-${{ matrix.suite }}
           path: /home/runner/.local/state/charmcraft/log/*.log
       - name: Archive juju crashdump
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: juju-crashdump-machine-${{ matrix.suite }}
+          name: juju-crashdump-machine-${{ matrix.base }}-${{ matrix.suite }}
           path: ${{ inputs.path }}/juju-crashdump-*.tar.xz
 
   aggregate-integration-results:

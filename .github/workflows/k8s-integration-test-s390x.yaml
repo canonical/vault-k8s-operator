@@ -16,6 +16,10 @@ jobs:
   integration-test-core-s390x:
     name: Integration Test Core (s390x)
     runs-on: [self-hosted-linux-s390x-noble-medium]
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ["24.04", "26.04"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -45,8 +49,11 @@ jobs:
       - name: Get Charm Path
         id: charm-path
         working-directory: ${{ inputs.path }}
+        env:
+          BASE: ${{ matrix.base }}
         run: |
-          VAULT_CHARM=$(ls built/*.charm | grep -v kv-requirer | head -1)
+          VAULT_CHARM="built/vault-k8s_ubuntu@${BASE}-s390x.charm"
+          test -f "$VAULT_CHARM"
           echo "vault-charm=${VAULT_CHARM}" >> "$GITHUB_OUTPUT"
       - name: Run test_deploy_unseal integration test
         working-directory: ${{ inputs.path }}
@@ -68,17 +75,17 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: juju-debug-log-k8s-s390x
+          name: juju-debug-log-k8s-s390x-${{ matrix.base }}
           path: ${{ inputs.path }}/juju-debug.log
       - name: Archive charmcraft logs
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: charmcraft-logs-test_deploy_unseal-k8s-s390x
+          name: charmcraft-logs-test_deploy_unseal-k8s-s390x-${{ matrix.base }}
           path: /home/runner/.local/state/charmcraft/log/*.log
       - name: Archive juju crashdump
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: juju-crashdump-k8s-test_deploy_unseal-s390x
+          name: juju-crashdump-k8s-test_deploy_unseal-s390x-${{ matrix.base }}
           path: ${{ inputs.path }}/juju-crashdump-*.tar.xz
