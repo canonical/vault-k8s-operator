@@ -102,6 +102,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="Path to the KV requirer charm",
     )
     parser.addoption(
+        "--charm_base",
+        choices=("ubuntu@24.04", "ubuntu@26.04"),
+        default="ubuntu@24.04",
+        help="Ubuntu base of the charm under test",
+    )
+    parser.addoption(
         "--no-deploy",
         action="store_true",
         default=False,
@@ -131,6 +137,11 @@ def pytest_configure(config: pytest.Config) -> None:
 @pytest.fixture(scope="session")
 def vault_charm_path(request: pytest.FixtureRequest) -> Path:
     return Path(str(request.config.getoption("--charm_path"))).resolve()
+
+
+@pytest.fixture(scope="session")
+def charm_base(request: pytest.FixtureRequest) -> str:
+    return str(request.config.getoption("--charm_base"))
 
 
 @pytest.fixture(scope="session")

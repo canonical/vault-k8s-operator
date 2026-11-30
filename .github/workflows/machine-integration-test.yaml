@@ -164,6 +164,7 @@ jobs:
           tox -e integration -- \
             --charm_path=${{ steps.charm-path.outputs.vault-charm }} \
             --kv_requirer_charm_path=${{ steps.charm-path.outputs.kv-charm }} \
+            --charm_base=ubuntu@${{ matrix.base }} \
             -k "${{ matrix.suite }}"
       - name: Archive charmcraft logs
         if: failure()

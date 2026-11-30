@@ -12,6 +12,8 @@ from config import (
     GRAFANA_AGENT_REVISION,
     JUJU_FAST_INTERVAL,
     NUM_VAULT_UNITS,
+    OTEL_COLLECTOR_APPLICATION_NAME,
+    OTEL_COLLECTOR_CHANNEL,
     SHORT_TIMEOUT,
 )
 from helpers import (
@@ -27,7 +29,21 @@ VaultInit = namedtuple("VaultInit", ["root_token", "unseal_key"])
 
 
 @pytest.fixture(scope="module")
-def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> VaultInit:
+def cos_agent(charm_base: str) -> str:
+    """Choose a COS subordinate that supports the Vault charm's base."""
+    if charm_base == "ubuntu@26.04":
+        return OTEL_COLLECTOR_APPLICATION_NAME
+    return GRAFANA_AGENT_APPLICATION_NAME
+
+
+@pytest.fixture(scope="module")
+def deploy(
+    juju: jubilant.Juju,
+    vault_charm_path: Path,
+    skip_deploy: bool,
+    charm_base: str,
+    cos_agent: str,
+) -> VaultInit:
     """Build and deploy the application."""
     if skip_deploy:
         logger.info("Skipping deployment due to --no-deploy flag")
@@ -38,13 +54,16 @@ def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> Va
         charm_path=vault_charm_path,
         num_vaults=NUM_VAULT_UNITS,
     )
-    juju.deploy(
-        GRAFANA_AGENT_APPLICATION_NAME,
-        GRAFANA_AGENT_APPLICATION_NAME,
-        base="ubuntu@24.04",
-        channel=GRAFANA_AGENT_CHANNEL,
-        revision=GRAFANA_AGENT_REVISION,
-    )
+    if charm_base == "ubuntu@26.04":
+        juju.deploy(cos_agent, cos_agent, base=charm_base, channel=OTEL_COLLECTOR_CHANNEL)
+    else:
+        juju.deploy(
+            cos_agent,
+            cos_agent,
+            base=charm_base,
+            channel=GRAFANA_AGENT_CHANNEL,
+            revision=GRAFANA_AGENT_REVISION,
+        )
 
     # When waiting for Vault to go to the blocked state, we may need an update
     # status event to recognize that the API is available, so we wait in
@@ -62,12 +81,12 @@ def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> Va
 
 
 @pytest.mark.abort_on_fail
-def test_given_grafana_agent_deployed_when_relate_to_grafana_agent_then_status_is_active(
-    juju: jubilant.Juju, deploy: VaultInit
+def test_given_cos_agent_deployed_when_integrated_then_vault_status_is_active(
+    juju: jubilant.Juju, deploy: VaultInit, cos_agent: str
 ):
     juju.integrate(
         f"{APP_NAME}:cos-agent",
-        f"{GRAFANA_AGENT_APPLICATION_NAME}:cos-agent",
+        f"{cos_agent}:cos-agent",
     )
     with fast_forward(juju, JUJU_FAST_INTERVAL):
         juju.wait(
