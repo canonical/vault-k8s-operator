@@ -7,6 +7,9 @@ The following table summarizes supported release information for the Vault charm
 | Kubernetes | `2.0/stable`    | `ubuntu@24.04` | `amd64`, `arm64`, `s390x` |
 | Machine    | `2.0/stable`    | `ubuntu@24.04` | `amd64`, `arm64`, `s390x` |
 
+Ubuntu 26.04 builds are being introduced for both charms. They are not yet listed as
+supported on `2.0/stable` pending validation and promotion.
+
 ## Recommended track and existing deployments
 
 Vault charms 2.0 is the current Long Term Support (LTS) branch and the recommended track for all new deployments. Deploy new instances from `2.0/stable`.

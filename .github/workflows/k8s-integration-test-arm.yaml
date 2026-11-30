@@ -20,6 +20,10 @@ jobs:
   integration-test-core-arm:
     name: Integration Test Core (ARM)
     runs-on: [self-hosted, linux, ARM64, medium, noble]
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ["24.04", "26.04"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -51,9 +55,13 @@ jobs:
       - name: Get Charm Path
         id: charm-path
         working-directory: ${{ inputs.path }}
+        env:
+          BASE: ${{ matrix.base }}
         run: |
-          VAULT_CHARM=$(ls built/*.charm | grep -v kv-requirer | head -1)
-          KV_CHARM=$(ls built/*kv-requirer*.charm | head -1)
+          VAULT_CHARM="built/vault-k8s_ubuntu@${BASE}-arm64.charm"
+          KV_CHARM="built/vault-kv-requirer_ubuntu@${BASE}-amd64.charm"
+          test -f "$VAULT_CHARM"
+          test -f "$KV_CHARM"
           echo "vault-charm=${VAULT_CHARM}" >> "$GITHUB_OUTPUT"
           echo "kv-charm=${KV_CHARM}" >> "$GITHUB_OUTPUT"
       - name: Run test_core integration test
@@ -67,11 +75,11 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: charmcraft-logs-test_core-k8s-arm
+          name: charmcraft-logs-test_core-k8s-arm-${{ matrix.base }}
           path: /home/runner/.local/state/charmcraft/log/*.log
       - name: Archive juju crashdump
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: juju-crashdump-k8s-test_core-arm
+          name: juju-crashdump-k8s-test_core-arm-${{ matrix.base }}
           path: ${{ inputs.path }}/juju-crashdump-*.tar.xz

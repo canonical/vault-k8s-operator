@@ -22,6 +22,12 @@ on:
         options:
           - amd64
           - arm64
+      base:
+        type: choice
+        description: Ubuntu base
+        options:
+          - "24.04"
+          - "26.04"
 
 env:
   PROMOTE_FROM: ${{ inputs.promotion == 'edge -> beta' && 'edge' || inputs.promotion == 'beta -> candidate' && 'beta' || inputs.promotion == 'candidate -> stable' && 'candidate' || '' }}
@@ -41,6 +47,7 @@ jobs:
       track: "2.0"
       channel: ${{ inputs.promotion == 'edge -> beta' && 'edge' || inputs.promotion == 'beta -> candidate' && 'beta' || inputs.promotion == 'candidate -> stable' && 'candidate' || '' }}
       arch: ${{ inputs.arch }}
+      base: ubuntu@${{ inputs.base }}
       create-issue: ${{ inputs.promotion == 'candidate -> stable' || inputs.promotion == 'beta -> candidate' }}
       fail-on-cve: ${{ inputs.promotion != 'edge -> beta' }}
 
@@ -56,7 +63,7 @@ jobs:
         uses: canonical/charming-actions/release-charm@2.7.0
         with:
           charm-path: ./${{ inputs.charm }}
-          base-channel: 24.04
+          base-channel: ${{ inputs.base }}
           base-architecture: ${{ inputs.arch }}
           credentials: ${{ secrets.CHARMCRAFT_AUTH }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

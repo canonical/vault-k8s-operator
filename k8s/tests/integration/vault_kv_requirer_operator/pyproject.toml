@@ -6,7 +6,8 @@ requires-python = ">=3.10"
 dependencies = [
     "hvac",
     "ops",
-    "pydantic==2.10.4",
+    "pydantic==2.10.4; python_version < '3.14'",
+    "pydantic==2.14.3; python_version >= '3.14'",
     "pytest-interface-tester",
 ]
 
