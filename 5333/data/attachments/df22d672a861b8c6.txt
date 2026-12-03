@@ -1,0 +1,345 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-a316fb29-test-upgrade-first
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-a316fb29-test-upgrade-first arch=amd64
+[32mINFO    [0m test_upgrade_first:test_upgrade_first.py:36 Deploying vault from Charmhub
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-a316fb29-test-upgrade-first vault-k8s vault-k8s --channel 1.19/stable --constraints arch=amd64 --num-units 3 --revision 528 --trust
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-a316fb29-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/0 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/0: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/1 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/1: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju ssh --model jubilant-a316fb29-test-upgrade-first vault-k8s/2 test -S /charm/containers/vault/pebble.socket
+[33mWARNING [0m helpers:helpers.py:385 Waiting for Pebble socket on vault-k8s/2: ERROR container "charm" not running
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a316fb29-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-a316fb29-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m conftest:conftest.py:62 juju-crashdump not installed; skipping crashdump for model jubilant-a316fb29-test-upgrade-first
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-a316fb29-test-upgrade-first --no-prompt --destroy-storage --force
