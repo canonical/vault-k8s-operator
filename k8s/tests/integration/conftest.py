@@ -2,6 +2,7 @@
 # See LICENSE file for licensing details.
 import logging
 import os
+import shutil
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
@@ -57,6 +58,9 @@ def collect_juju_crashdump(juju: jubilant.Juju, request: pytest.FixtureRequest) 
     module_file = str(request.module.__file__)
     yield
     if module_file in _module_failures and model is not None:
+        if not shutil.which("juju-crashdump"):
+            logger.info("juju-crashdump not installed; skipping crashdump for model %s", model)
+            return
         logger.info("Running juju-crashdump for model %s", model)
         subprocess.run(
             ["juju-crashdump", "-s", "-m", model, "-o", "."],

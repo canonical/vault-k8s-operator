@@ -381,7 +381,10 @@ def wait_for_old_vault_to_be_blocked(juju: jubilant.Juju, num_units: int, timeou
                 # Old revisions do not handle update-status racing Pebble startup (#1047).
                 try:
                     juju.cli("ssh", unit_name, "test", "-S", WORKLOAD_PEBBLE_SOCKET)
-                except jubilant.CLIError:
+                except jubilant.CLIError as e:
+                    logger.warning(
+                        "Waiting for Pebble socket on %s: %s", unit_name, e.stderr.strip()
+                    )
                     continue
 
                 logger.warning("Retrying failed update-status hook on %s", unit_name)
@@ -430,7 +433,12 @@ def initialize_unseal_authorize_vault(juju: jubilant.Juju, app_name: str) -> tup
 
 
 def get_vault_ca_certificate(juju: jubilant.Juju, unit_name: str) -> str:
-    task = juju.exec("cat /var/lib/juju/storage/certs/0/ca.pem", unit=unit_name)
+    # Ask Juju for the certs storage location instead of hardcoding it: the mount path
+    # in the charm container differs between Juju 3 and Juju 4.
+    task = juju.exec(
+        'for id in $(storage-list certs); do cat "$(storage-get -s "$id" location)/ca.pem"; done',
+        unit=unit_name,
+    )
     return task.stdout
 
 

@@ -45,10 +45,18 @@ class Vault:
         )
         return root_token, recovery_key
 
-    def is_initialized(self) -> bool:
-        """Check if the vault unit is initialized."""
-        response = self.client.sys.read_health_status()
-        return response.status_code != VAULT_STATUS_NOT_INITIALIZED
+    def is_initialized(self, timeout: int = 60) -> bool:
+        """Check if the vault unit is initialized, retrying transient connection/TLS errors."""
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                response = self.client.sys.read_health_status()
+                return response.status_code != VAULT_STATUS_NOT_INITIALIZED
+            except requests.exceptions.RequestException as e:
+                if time.monotonic() >= deadline:
+                    raise
+                logger.warning("Retrying Vault health check at %s after error: %s", self.url, e)
+                time.sleep(3)
 
     def is_sealed(self) -> bool:
         """Check if the vault unit is sealed."""
