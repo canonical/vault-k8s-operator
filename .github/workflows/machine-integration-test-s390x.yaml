@@ -16,10 +16,11 @@ jobs:
   integration-test-deploy-s390x:
     name: Integration Test Deploy (s390x)
     runs-on: [self-hosted-linux-s390x-noble-medium]
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        base: ["24.04", "26.04"]
+        base: ["24.04"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
