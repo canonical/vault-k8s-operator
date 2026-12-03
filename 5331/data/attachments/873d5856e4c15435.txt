@@ -1,0 +1,2 @@
+[32mINFO    [0m conftest:conftest.py:60 Running juju-crashdump for model jubilant-0a468035-test-pki
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-0a468035-test-pki --no-prompt --destroy-storage --force
