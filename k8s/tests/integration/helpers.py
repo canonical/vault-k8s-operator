@@ -4,6 +4,7 @@
 import contextlib
 import logging
 import platform
+import ssl
 import tempfile
 import time
 from pathlib import Path
@@ -182,6 +183,7 @@ def initialize_vault_leader(juju: jubilant.Juju, app_name: str) -> Tuple[str, st
     vault_url = f"https://{address}:8200"
 
     vault = Vault(url=vault_url, ca_file_location=get_ca_cert_file_location(juju, app_name))
+    vault.wait_for_api_available()
     if not vault.is_initialized():
         root_token, key = vault.initialize()
         juju.add_secret(f"root-token-key-{app_name}", {"root-token": root_token, "key": key})
@@ -381,7 +383,10 @@ def wait_for_old_vault_to_be_blocked(juju: jubilant.Juju, num_units: int, timeou
                 # Old revisions do not handle update-status racing Pebble startup (#1047).
                 try:
                     juju.cli("ssh", unit_name, "test", "-S", WORKLOAD_PEBBLE_SOCKET)
-                except jubilant.CLIError:
+                except jubilant.CLIError as e:
+                    logger.warning(
+                        "Waiting for Pebble socket on %s: %s", unit_name, e.stderr.strip()
+                    )
                     continue
 
                 logger.warning("Retrying failed update-status hook on %s", unit_name)
@@ -429,9 +434,19 @@ def initialize_unseal_authorize_vault(juju: jubilant.Juju, app_name: str) -> tup
     return root_token, unseal_key
 
 
-def get_vault_ca_certificate(juju: jubilant.Juju, unit_name: str) -> str:
-    task = juju.exec("cat /var/lib/juju/storage/certs/0/ca.pem", unit=unit_name)
-    return task.stdout
+def get_served_certificate(juju: jubilant.Juju, unit_name: str) -> x509.Certificate:
+    """Return the TLS certificate that the Vault unit serves on its API port."""
+    address = get_unit_address(juju, unit_name)
+    timeout = 300
+    t0 = time.time()
+    while time.time() < t0 + timeout:
+        try:
+            pem = ssl.get_server_certificate((address, 8200), timeout=10)
+            return x509.load_pem_x509_certificate(pem.encode())
+        except OSError:
+            logger.debug("Vault is not yet serving TLS. Waiting...")
+            time.sleep(5)
+    raise TimeoutError(f"Timed out waiting for {unit_name} to serve TLS.")
 
 
 def refresh_application(juju: jubilant.Juju, app_name: str, charm_path: Path) -> None:

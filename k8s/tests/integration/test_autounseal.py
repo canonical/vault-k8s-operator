@@ -35,6 +35,10 @@ logger = logging.getLogger(__name__)
 
 VaultInit = namedtuple("VaultInit", ["root_token", "unseal_key"])
 
+# The provider's HA is not under test here; a single unit keeps the two Vault applications
+# within the storage capacity of a single CI node.
+AUTOUNSEAL_PROVIDER_NUM_UNITS = 1
+
 
 @pytest.fixture(scope="module")
 def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> VaultInit:
@@ -54,13 +58,13 @@ def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> Va
     deploy_vault(
         juju,
         charm_path=vault_charm_path,
-        num_units=NUM_VAULT_UNITS,
+        num_units=AUTOUNSEAL_PROVIDER_NUM_UNITS,
     )
 
     juju.wait(
         lambda s: (
             jubilant.all_blocked(s, APPLICATION_NAME)
-            and len(s.apps[APPLICATION_NAME].units) == NUM_VAULT_UNITS
+            and len(s.apps[APPLICATION_NAME].units) == AUTOUNSEAL_PROVIDER_NUM_UNITS
             and jubilant.all_blocked(s, "vault-b")
             and len(s.apps["vault-b"].units) == 1
         ),

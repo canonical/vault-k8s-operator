@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        base: ["24.04"]
+        base: ["24.04", "26.04"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7

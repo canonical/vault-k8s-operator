@@ -143,15 +143,17 @@ jobs:
       path: k8s
       artifacts-key: ${{ needs.k8s-build.outputs.artifacts-key }}
       substrate: k8s
-      bases: '["24.04"]'
+      bases: '["26.04"]'
       juju-channels: '["3.6/stable", "4.0/stable"]'
       juju-channels-allow-failure: '["4.0/stable"]'
       split-suites: true
+      # The upgrade tests run in the `-upgrade` jobs.
+      exclude: '[{"suite": "test_upgrade_first"}, {"suite": "test_upgrade_latest"}]'
       extra-artifacts: kv-requirer-k8s-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results --juju-dump-logs=../integration-logs/juju-debug-logs'
       results-path: allure-results
 
-  k8s-integration-test-2604:
+  k8s-integration-test-upgrade:
     if: github.event_name == 'push' || needs.changes.outputs.k8s == 'true'
     needs:
       - changes
@@ -163,12 +165,15 @@ jobs:
       path: k8s
       artifacts-key: ${{ needs.k8s-build.outputs.artifacts-key }}
       substrate: k8s
-      bases: '["26.04"]'
+      # Previous releases are only published for 24.04.
+      bases: '["24.04"]'
       juju-channels: '["3.6/stable", "4.0/stable"]'
       juju-channels-allow-failure: '["4.0/stable"]'
-      suites: '["test_core"]'
+      suites: '["test_upgrade_first", "test_upgrade_latest"]'
+      # Juju 4 rejects refreshing from the first stable revision in the track; tracked separately.
+      exclude: '[{"suite": "test_upgrade_first", "juju-channel": "4.0/stable"}]'
       extra-artifacts: kv-requirer-k8s-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results --juju-dump-logs=../integration-logs/juju-debug-logs'
       results-path: allure-results
 
   k8s-aggregate-integration-results:
@@ -176,8 +181,8 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - k8s-integration-test
-      - k8s-integration-test-2604
-    if: ${{ always() && (needs.k8s-integration-test.result != 'skipped' || needs.k8s-integration-test-2604.result != 'skipped') }}
+      - k8s-integration-test-upgrade
+    if: ${{ always() && (needs.k8s-integration-test.result != 'skipped' || needs.k8s-integration-test-upgrade.result != 'skipped') }}
     permissions:
       contents: write
     steps:
@@ -223,12 +228,11 @@ jobs:
       substrate: k8s
       arch: arm64
       runner: '["self-hosted", "linux", "ARM64", "medium", "noble"]'
-      bases: '["24.04"]'
-      juju-channels: '["3.6/stable", "4.0/stable"]'
-      juju-channels-allow-failure: '["4.0/stable"]'
+      bases: '["24.04", "26.04"]'
+      juju-channels: '["3.6/stable"]'
       suites: '["test_core"]'
       extra-artifacts: kv-requirer-k8s-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --juju-dump-logs=../integration-logs/juju-debug-logs'
 
   k8s-integration-test-s390x:
     needs:
@@ -243,7 +247,7 @@ jobs:
     needs:
       - k8s-quality
       - k8s-integration-test
-      - k8s-integration-test-2604
+      - k8s-integration-test-upgrade
       - k8s-build
       - k8s-build-kv-requirer
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
@@ -387,14 +391,16 @@ jobs:
       artifacts-key: ${{ needs.machine-build.outputs.artifacts-key }}
       substrate: machine
       runner: '["self-hosted", "linux", "X64", "large", "noble"]'
-      bases: '["24.04"]'
+      bases: '["26.04"]'
       juju-channels: '["3.6/stable", "4.0/stable"]'
       juju-channels-allow-failure: '["4.0/stable"]'
       split-suites: true
+      # The upgrade tests run in the `-upgrade` jobs.
+      exclude: '[{"suite": "test_upgrade_first"}, {"suite": "test_upgrade_latest"}]'
       extra-artifacts: kv-requirer-machine-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE --juju-dump-logs=../integration-logs/juju-debug-logs'
 
-  machine-integration-test-2604:
+  machine-integration-test-upgrade:
     if: github.event_name == 'push' || needs.changes.outputs.machine == 'true'
     needs:
       - changes
@@ -407,12 +413,15 @@ jobs:
       artifacts-key: ${{ needs.machine-build.outputs.artifacts-key }}
       substrate: machine
       runner: '["self-hosted", "linux", "X64", "large", "noble"]'
-      bases: '["26.04"]'
+      # Previous releases are only published for 24.04.
+      bases: '["24.04"]'
       juju-channels: '["3.6/stable", "4.0/stable"]'
       juju-channels-allow-failure: '["4.0/stable"]'
-      suites: '["test_core"]'
+      suites: '["test_upgrade_first", "test_upgrade_latest"]'
+      # Juju 4 rejects refreshing from the first stable revision in the track; tracked separately.
+      exclude: '[{"suite": "test_upgrade_first", "juju-channel": "4.0/stable"}]'
       extra-artifacts: kv-requirer-machine-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE --juju-dump-logs=../integration-logs/juju-debug-logs'
 
   machine-integration-test-arm:
     needs:
@@ -426,12 +435,11 @@ jobs:
       substrate: machine
       arch: arm64
       runner: '["self-hosted", "linux", "ARM64", "medium", "noble"]'
-      bases: '["24.04"]'
-      juju-channels: '["3.6/stable", "4.0/stable"]'
-      juju-channels-allow-failure: '["4.0/stable"]'
+      bases: '["24.04", "26.04"]'
+      juju-channels: '["3.6/stable"]'
       suites: '["test_core"]'
       extra-artifacts: kv-requirer-machine-charm
-      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE --juju-dump-logs=../integration-logs/juju-debug-logs'
 
   machine-integration-test-s390x:
     needs:
@@ -446,7 +454,7 @@ jobs:
     needs:
       - machine-quality
       - machine-integration-test
-      - machine-integration-test-2604
+      - machine-integration-test-upgrade
       - machine-build
       - machine-build-kv-requirer
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}

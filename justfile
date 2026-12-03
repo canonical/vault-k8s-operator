@@ -16,8 +16,9 @@ pre-integration-test:
         exit 0
     fi
 
-    echo "Installing socat TLS proxy for backup tests..."
     sudo apt-get update
+
+    echo "Installing socat TLS proxy for backup tests..."
     sudo apt-get install --yes socat
 
     echo "Installing MicroCeph snap..."
