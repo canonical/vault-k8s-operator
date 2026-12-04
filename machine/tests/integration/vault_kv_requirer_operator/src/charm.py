@@ -12,11 +12,11 @@ from charms.vault_k8s.v0.vault_kv import (
     VaultKvReadyEvent,
     VaultKvRequires,
 )
-from ops.charm import ActionEvent, CharmBase
+from ops.charm import ActionEvent, CharmBase, CollectStatusEvent
 from ops.framework import EventBase
 from ops.main import main
-from ops.model import ActiveStatus
-from vault.juju_facade import JujuFacade, NoSuchStorageError
+from ops.model import ActiveStatus, WaitingStatus
+from vault.juju_facade import JujuFacade, NoSuchStorageError, TransientJujuError
 from vault_client import VaultClient
 
 NONCE_SECRET_LABEL = "vault-kv-nonce"
@@ -38,6 +38,19 @@ class VaultKVRequirerCharm(CharmBase):
         self.framework.observe(self.vault_kv.on.ready, self._on_kv_ready)
         self.framework.observe(self.on.create_secret_action, self._on_create_secret_action)
         self.framework.observe(self.on.get_secret_action, self._on_get_secret_action)
+        self.framework.observe(self.on.collect_unit_status, self._on_collect_status)
+
+    def _on_collect_status(self, event: CollectStatusEvent):
+        """Report whether the KV credentials from Vault have been received."""
+        if self.model.get_relation("vault-kv"):
+            try:
+                credentials_received = self.juju_facade.secret_exists(label=VAULT_KV_SECRET_LABEL)
+            except TransientJujuError:
+                credentials_received = False
+            if not credentials_received:
+                event.add_status(WaitingStatus("Waiting for Vault KV credentials"))
+                return
+        event.add_status(ActiveStatus())
 
     def _configure(self, event: EventBase):
         """Create a secret to store the nonce."""
@@ -46,7 +59,6 @@ class VaultKVRequirerCharm(CharmBase):
             content={"nonce": secrets.token_hex(16)},
             description="Nonce for vault-kv relation",
         )
-        self.unit.status = ActiveStatus()
 
     def _on_kv_connected(self, event: VaultKvConnectedEvent):
         """Request credentials from Vault KV."""

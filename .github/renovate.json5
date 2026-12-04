@@ -1,7 +1,7 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "github>canonical/identity-credentials-workflows//renovate.json5#v3.2.0",
+    "github>canonical/identity-credentials-workflows//renovate.json5#v3.3.0",
   ],
   baseBranchPatterns: ["main", "release-*"],
   useBaseBranchConfig: "merge",

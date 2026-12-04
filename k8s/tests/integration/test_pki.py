@@ -196,7 +196,20 @@ def test_given_vault_pki_relation_and_matching_common_name_configured_when_integ
         for relation in unit_data["relation-info"]
         if relation["endpoint"] == "certificates" and relation["related-endpoint"] == "vault-pki"
     )
-    certificates = json.loads(relation["application-data"]["certificates"])
+    app_data = relation.get("application-data", {})
+    if "certificates" not in app_data:
+        # In Juju 4, show-unit on the requirer may not include the provider's application-data.
+        provider_unit = f"{APPLICATION_NAME}/0"
+        provider_data = json.loads(juju.cli("show-unit", provider_unit, "--format=json"))[
+            provider_unit
+        ]
+        provider_relation = next(
+            rel
+            for rel in provider_data["relation-info"]
+            if rel["endpoint"] == "vault-pki" and rel["related-endpoint"] == "certificates"
+        )
+        app_data = provider_relation["application-data"]
+    certificates = json.loads(app_data["certificates"])
     issued = next(
         certificate
         for certificate in certificates

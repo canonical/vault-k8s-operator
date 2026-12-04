@@ -47,10 +47,14 @@ jobs:
             k8s:
               - 'k8s/**'
               - 'vault-package/**'
+              - 'justfile'
+              - '.github/workflows/main.yaml'
               - '.github/workflows/k8s-integration-test*.yaml'
             machine:
               - 'machine/**'
               - 'vault-package/**'
+              - 'justfile'
+              - '.github/workflows/main.yaml'
               - '.github/workflows/machine-integration-test*.yaml'
 
   k8s-quality:
@@ -58,10 +62,10 @@ jobs:
     needs: [ensure-shared-code-in-sync]
     runs-on: ubuntu-26.04
     steps:
-      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.3.0
         with:
-          workflows-ref: v3.1.3
-      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.2.0
+          workflows-ref: v3.3.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.3.0
         with:
           working-directory: k8s
           toolchains: python charmcraft
@@ -69,11 +73,11 @@ jobs:
       - name: Fetch charmcraft libs
         working-directory: k8s
         run: charmcraft fetch-libs
-      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.3.0
         with:
           working-directory: k8s
           python-enabled: "true"
-      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.3.0
         with:
           working-directory: k8s
           python-enabled: "true"
@@ -82,14 +86,14 @@ jobs:
     # A pure label-add (`labeled`) re-triggers CI only to run the arch jobs; the
     # AMD-path jobs below already ran, so skip them on that event to save runners.
     if: github.event.action != 'labeled'
-    uses: canonical/identity-credentials-workflows/.github/workflows/grafana-dashboard-lint-report.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/grafana-dashboard-lint-report.yaml@v3.3.0
     with:
       path: ./k8s/src/grafana_dashboards/*
 
   k8s-build:
     if: github.event.action != 'labeled'
     needs: [k8s-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: k8s
@@ -99,7 +103,7 @@ jobs:
     # Runs on merge, or on a PR labelled `test-arm` to verify arm64-specific fixes.
     if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'test-arm')
     needs: [k8s-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: k8s
@@ -111,7 +115,7 @@ jobs:
     # Runs on merge, or on a PR labelled `test-s390x` to verify s390x-specific fixes.
     if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'test-s390x')
     needs: [k8s-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: k8s
@@ -133,21 +137,98 @@ jobs:
       - changes
       - k8s-build
       - k8s-build-kv-requirer
-    uses: ./.github/workflows/k8s-integration-test.yaml
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
     with:
-      path: ./k8s/
-      vault-charm-artifact-name: ${{ needs.k8s-build.outputs.artifacts-key }}
-      kv-requirer-charm-artifact-name: kv-requirer-k8s-charm
+      workflows-ref: v3.3.0
+      path: k8s
+      artifacts-key: ${{ needs.k8s-build.outputs.artifacts-key }}
+      substrate: k8s
+      bases: '["24.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      split-suites: true
+      extra-artifacts: kv-requirer-k8s-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results'
+      results-path: allure-results
+
+  k8s-integration-test-2604:
+    if: github.event_name == 'push' || needs.changes.outputs.k8s == 'true'
+    needs:
+      - changes
+      - k8s-build
+      - k8s-build-kv-requirer
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
+    with:
+      workflows-ref: v3.3.0
+      path: k8s
+      artifacts-key: ${{ needs.k8s-build.outputs.artifacts-key }}
+      substrate: k8s
+      bases: '["26.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      suites: '["test_core"]'
+      extra-artifacts: kv-requirer-k8s-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --alluredir allure-results'
+      results-path: allure-results
+
+  k8s-aggregate-integration-results:
+    name: Aggregate K8s integration test results
+    runs-on: ubuntu-latest
+    needs:
+      - k8s-integration-test
+      - k8s-integration-test-2604
+    if: ${{ always() && (needs.k8s-integration-test.result != 'skipped' || needs.k8s-integration-test-2604.result != 'skipped') }}
+    permissions:
+      contents: write
+    steps:
+      - name: Download all Allure results artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: test-results-*
+          path: allure-results
+          merge-multiple: true
+      - name: Load test report history
+        uses: actions/checkout@v7
+        if: always()
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+      - name: Build test report
+        uses: simple-elf/allure-report-action@v1.15
+        if: always()
+        continue-on-error: true
+        with:
+          gh_pages: gh-pages
+          allure_history: allure-history
+          allure_results: allure-results
+      - name: Publish test report
+        uses: peaceiris/actions-gh-pages@v4
+        if: always()
+        continue-on-error: true
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
 
   k8s-integration-test-arm:
     needs:
       - k8s-build-arm
       - k8s-build-kv-requirer
-    uses: ./.github/workflows/k8s-integration-test-arm.yaml
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
     with:
-      path: ./k8s/
-      vault-charm-artifact-name: ${{ needs.k8s-build-arm.outputs.artifacts-key }}
-      kv-requirer-charm-artifact-name: kv-requirer-k8s-charm
+      workflows-ref: v3.3.0
+      path: k8s
+      artifacts-key: ${{ needs.k8s-build-arm.outputs.artifacts-key }}
+      substrate: k8s
+      arch: arm64
+      runner: '["self-hosted", "linux", "ARM64", "medium", "noble"]'
+      bases: '["24.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      suites: '["test_core"]'
+      extra-artifacts: kv-requirer-k8s-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm'
 
   k8s-integration-test-s390x:
     needs:
@@ -162,12 +243,13 @@ jobs:
     needs:
       - k8s-quality
       - k8s-integration-test
+      - k8s-integration-test-2604
       - k8s-build
       - k8s-build-kv-requirer
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:
@@ -187,7 +269,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:
@@ -207,7 +289,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:
@@ -223,10 +305,10 @@ jobs:
     needs: [ensure-shared-code-in-sync]
     runs-on: ubuntu-26.04
     steps:
-      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/prepare@v3.3.0
         with:
-          workflows-ref: v3.1.3
-      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.2.0
+          workflows-ref: v3.3.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/setup-toolchains@v3.3.0
         with:
           working-directory: machine
           toolchains: python charmcraft
@@ -234,11 +316,11 @@ jobs:
       - name: Fetch charmcraft libs
         working-directory: machine
         run: charmcraft fetch-libs
-      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/code-quality@v3.3.0
         with:
           working-directory: machine
           python-enabled: "true"
-      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.2.0
+      - uses: canonical/identity-credentials-workflows/.github/actions/unit-test@v3.3.0
         with:
           working-directory: machine
           python-enabled: "true"
@@ -247,14 +329,14 @@ jobs:
     # A pure label-add (`labeled`) re-triggers CI only to run the arch jobs; the
     # AMD-path jobs below already ran, so skip them on that event to save runners.
     if: github.event.action != 'labeled'
-    uses: canonical/identity-credentials-workflows/.github/workflows/grafana-dashboard-lint-report.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/grafana-dashboard-lint-report.yaml@v3.3.0
     with:
       path: ./machine/src/grafana_dashboards/*
 
   machine-build:
     if: github.event.action != 'labeled'
     needs: [machine-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: machine
@@ -264,7 +346,7 @@ jobs:
     # Runs on merge, or on a PR labelled `test-arm` to verify arm64-specific fixes.
     if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'test-arm')
     needs: [machine-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: machine
@@ -276,7 +358,7 @@ jobs:
     # Runs on merge, or on a PR labelled `test-s390x` to verify s390x-specific fixes.
     if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'test-s390x')
     needs: [machine-quality]
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-build.yaml@v3.3.0
     secrets: inherit
     with:
       path: machine
@@ -298,21 +380,58 @@ jobs:
       - changes
       - machine-build
       - machine-build-kv-requirer
-    uses: ./.github/workflows/machine-integration-test.yaml
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
     with:
-      path: ./machine/
-      vault-charm-artifact-name: ${{ needs.machine-build.outputs.artifacts-key }}
-      kv-requirer-charm-artifact-name: kv-requirer-machine-charm
+      workflows-ref: v3.3.0
+      path: machine
+      artifacts-key: ${{ needs.machine-build.outputs.artifacts-key }}
+      substrate: machine
+      runner: '["self-hosted", "linux", "X64", "large", "noble"]'
+      bases: '["24.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      split-suites: true
+      extra-artifacts: kv-requirer-machine-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
+
+  machine-integration-test-2604:
+    if: github.event_name == 'push' || needs.changes.outputs.machine == 'true'
+    needs:
+      - changes
+      - machine-build
+      - machine-build-kv-requirer
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
+    with:
+      workflows-ref: v3.3.0
+      path: machine
+      artifacts-key: ${{ needs.machine-build.outputs.artifacts-key }}
+      substrate: machine
+      runner: '["self-hosted", "linux", "X64", "large", "noble"]'
+      bases: '["26.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      suites: '["test_core"]'
+      extra-artifacts: kv-requirer-machine-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
 
   machine-integration-test-arm:
     needs:
       - machine-build-arm
       - machine-build-kv-requirer
-    uses: ./.github/workflows/machine-integration-test-arm.yaml
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-integration-test.yaml@v3.3.0
     with:
-      path: ./machine/
-      vault-charm-artifact-name: ${{ needs.machine-build-arm.outputs.artifacts-key }}
-      kv-requirer-charm-artifact-name: kv-requirer-machine-charm
+      workflows-ref: v3.3.0
+      path: machine
+      artifacts-key: ${{ needs.machine-build-arm.outputs.artifacts-key }}
+      substrate: machine
+      arch: arm64
+      runner: '["self-hosted", "linux", "ARM64", "medium", "noble"]'
+      bases: '["24.04"]'
+      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels-allow-failure: '["4.0/stable"]'
+      suites: '["test_core"]'
+      extra-artifacts: kv-requirer-machine-charm
+      extra-args: '--kv_requirer_charm_path=built/extra/vault-kv-requirer_ubuntu@$CHARM_BASE-amd64.charm --charm_base=ubuntu@$CHARM_BASE'
 
   machine-integration-test-s390x:
     needs:
@@ -327,12 +446,13 @@ jobs:
     needs:
       - machine-quality
       - machine-integration-test
+      - machine-integration-test-2604
       - machine-build
       - machine-build-kv-requirer
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:
@@ -352,7 +472,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:
@@ -372,7 +492,7 @@ jobs:
     if: ${{ github.ref_name == 'main' || startsWith(github.ref_name, 'release-') }}
     permissions:
       contents: write
-    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.2.0
+    uses: canonical/identity-credentials-workflows/.github/workflows/charm-publish.yaml@v3.3.0
     secrets:
       CHARMCRAFT_AUTH: ${{ secrets.CHARMCRAFT_AUTH }}
     with:

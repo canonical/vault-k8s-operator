@@ -481,6 +481,11 @@ class VaultCharm(CharmBase):
         if not vault.is_active_or_standby():
             event.add_status(WaitingStatus("Waiting for vault to finish raft leader election"))
             return
+        if pki_config_needed and not vault.is_pki_role_created(
+            role=PKI_ROLE_NAME, mount=PKI_MOUNT
+        ):
+            event.add_status(WaitingStatus("Waiting for the PKI secrets engine to be configured"))
+            return
         event.add_status(ActiveStatus())
 
     def _configure(self, _: EventBase) -> None:  # noqa: C901
