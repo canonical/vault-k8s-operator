@@ -1,0 +1,27 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-b4118166-test-autounseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-b4118166-test-autounseal --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju secrets --model jubilant-b4118166-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju show-secret --model jubilant-b4118166-test-autounseal secret:d14lf0fanq5k8o6cos6g --format json --reveal
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-b4118166-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-b4118166-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju secrets --model jubilant-b4118166-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju show-secret --model jubilant-b4118166-test-autounseal root-token-key-vault-b --format json --reveal
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-b4118166-test-autounseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-b4118166-test-autounseal --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-b4118166-test-autounseal --no-prompt --destroy-storage --force
