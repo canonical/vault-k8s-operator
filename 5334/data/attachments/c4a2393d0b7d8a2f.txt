@@ -1,0 +1,2 @@
+[32mINFO    [0m conftest:conftest.py:62 juju-crashdump not installed; skipping crashdump for model jubilant-d0a48644-test-core
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-d0a48644-test-core --no-prompt --destroy-storage --force
