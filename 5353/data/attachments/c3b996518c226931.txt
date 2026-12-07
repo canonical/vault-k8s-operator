@@ -1,0 +1,1 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-01b9a17c-test-backup --no-prompt --destroy-storage --force

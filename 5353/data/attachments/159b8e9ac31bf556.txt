@@ -1,0 +1,1 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-f64f73e2-test-pki-self-signed --no-prompt --destroy-storage --force
