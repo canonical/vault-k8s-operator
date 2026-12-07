@@ -1,0 +1,4 @@
+[32mINFO    [0m conftest:conftest.py:62 juju-crashdump not installed; skipping crashdump for model jubilant-1b468ab2-test-core
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-1b468ab2-test-core --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-1b468ab2-test-core to ../integration-logs/juju-debug-logs/jubilant-1b468ab2-test-core-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-1b468ab2-test-core --no-prompt --destroy-storage --force
