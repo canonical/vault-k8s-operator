@@ -1,0 +1,2 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-1aa8b2b9-test-backup --format json vault-k8s/leader list-backups --wait 120s --params /home/runner/snap/juju/common/tmp7t8d2jpa
+[32mINFO    [0m helpers:helpers.py:521 Action `list-backups` on `vault-k8s/leader` completed with status `completed`. Results: {'backup-ids': '["vault-backup-jubilant-1aa8b2b9-test-backup-2026-12-08-11-05-05"]'}
