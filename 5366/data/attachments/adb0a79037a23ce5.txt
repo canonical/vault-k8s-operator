@@ -1,0 +1,24 @@
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/events "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-0/log?timestamps=false&container=minio&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-tls-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-tls-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/minio-tls-0/log?timestamps=false&container=minio&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/modeloperator-77f5cc9754-mwfgm/log?timestamps=false&container=juju-operator&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/s3-integrator-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/s3-integrator-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-0/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-1/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-1/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-1/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-2/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-2/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-0348678e-test-backup/pods/vault-k8s-2/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m conftest:conftest.py:119 Wrote Kubernetes diagnostics for namespace jubilant-0348678e-test-backup to ../integration-logs/juju-debug-logs/jubilant-0348678e-test-backup-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-0348678e-test-backup --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-0348678e-test-backup to ../integration-logs/juju-debug-logs/jubilant-0348678e-test-backup-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-0348678e-test-backup --no-prompt --destroy-storage --force
