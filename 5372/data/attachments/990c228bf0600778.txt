@@ -1,0 +1,46 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-059117f2-test-deploy-unseal
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-059117f2-test-deploy-unseal arch=amd64
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-059117f2-test-deploy-unseal /home/runner/snap/juju/common/tmp6rqfmbcq/_temp.charm vault-k8s --constraints arch=amd64 --resource vault-image=ghcr.io/canonical/vault:2.0.0 --trust
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (installing charm software) -> waiting (Waiting for peer relation)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance (installing charm software) -> waiting (Waiting for peer relation)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for peer relation) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for peer relation) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-059117f2-test-deploy-unseal root-token-key-vault-k8s --file /home/runner/snap/juju/common/tmpf1g1uv5p
+[32mINFO    [0m helpers:helpers.py:190 Vault initialized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.223:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-059117f2-test-deploy-unseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-059117f2-test-deploy-unseal approle-token-vault-k8s --file /home/runner/snap/juju/common/tmpx8au0k2g
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model jubilant-059117f2-test-deploy-unseal approle-token-vault-k8s vault-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-059117f2-test-deploy-unseal --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpo1ge9rxa
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-059117f2-test-deploy-unseal --reset update-status-hook-interval
+[32mINFO    [0m helpers:helpers.py:217 Charm authorized
+[32mINFO    [0m test_deploy_unseal:test_deploy_unseal.py:52 Vault K8s deployed, unsealed, and active on s390x
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-059117f2-test-deploy-unseal --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-059117f2-test-deploy-unseal to ../integration-logs/juju-debug-logs/jubilant-059117f2-test-deploy-unseal-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-059117f2-test-deploy-unseal --no-prompt --destroy-storage --force
