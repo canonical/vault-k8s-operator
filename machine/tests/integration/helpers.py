@@ -482,17 +482,25 @@ def configure_s3_and_create_backup(
     if s3_tls_ca_chain is not None:
         s3_config["tls-ca-chain"] = base64.b64encode(s3_tls_ca_chain.encode()).decode()
     juju.config(S3_INTEGRATOR_APPLICATION_NAME, s3_config)
-    if not has_relation(juju, APP_NAME, "s3-parameters"):
-        juju.integrate(APP_NAME, S3_INTEGRATOR_APPLICATION_NAME)
-    # Wait for Vault to apply the new S3 parameters, not only for the S3 integrator.
+    # Wait for Vault to process the new S3 parameters, not only for the S3 integrator.
     juju.wait(
         lambda s: (
-            jubilant.all_active(s, APP_NAME, S3_INTEGRATOR_APPLICATION_NAME)
+            jubilant.all_active(s, S3_INTEGRATOR_APPLICATION_NAME)
             and jubilant.all_agents_idle(s, APP_NAME, S3_INTEGRATOR_APPLICATION_NAME)
-            and len(s.apps[APP_NAME].units) == NUM_VAULT_UNITS
         ),
         timeout=SHORT_TIMEOUT,
     )
+
+    if not has_relation(juju, APP_NAME, "s3-parameters"):
+        juju.integrate(APP_NAME, S3_INTEGRATOR_APPLICATION_NAME)
+        juju.wait(
+            lambda s: (
+                jubilant.all_active(s, APP_NAME)
+                and len(s.apps[APP_NAME].units) == NUM_VAULT_UNITS
+                and all(u.juju_status.current == "idle" for u in s.apps[APP_NAME].units.values())
+            ),
+            timeout=SHORT_TIMEOUT,
+        )
 
     leader_name = get_leader_unit_name(juju, APP_NAME)
     vault = get_vault_client(juju, leader_name, root_token)
