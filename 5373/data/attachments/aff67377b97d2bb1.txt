@@ -1,0 +1,57 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-8c11fc34-test-core self-signed-certificates --channel 1/stable --constraints arch=amd64 --revision 586
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [self-signed-certificates] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [self-signed-certificates/0] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [self-signed-certificates] status changed: waiting (agent initialising) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [self-signed-certificates/0] status changed: waiting (agent initialising) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model jubilant-8c11fc34-test-core vault-k8s:tls-certificates-access self-signed-certificates:certificates
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: active () -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: active () -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: active () -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for Vault to become available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: active () -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for Vault to become available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for Vault to become available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.217:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.211:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-8c11fc34-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.85:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [self-signed-certificates/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-8c11fc34-test-core --reset update-status-hook-interval
