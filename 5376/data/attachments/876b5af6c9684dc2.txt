@@ -1,0 +1,89 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model jubilant-d3d4c474-test-core vault-k8s cpu-request=0.75 memory-request=1Gi cpu-limit=2 memory-limit=2Gi
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance () -> unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance (stopping charm software) -> unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance (stopping charm software) -> unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: unknown (agent lost, see `juju debug-logs` or `juju show-status-log` for more information) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-d3d4c474-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.231:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.184:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.176:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-d3d4c474-test-core approle-token-vault-k8s --file /home/runner/snap/juju/common/tmpnh8me128
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju secrets --model jubilant-d3d4c474-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju show-secret --model jubilant-d3d4c474-test-core approle-token-vault-k8s --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju update-secret --model jubilant-d3d4c474-test-core secret:igc8f6v74u4fb4cjt610 --file /home/runner/snap/juju/common/tmpcko1im15
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model jubilant-d3d4c474-test-core approle-token-vault-k8s vault-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp4y_14pid
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 1/12: task error: Task 3: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp9kfead22
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 2/12: task error: Task 5: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp1ofh0dm2
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 3/12: task error: Task 7: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp1jn19v0c
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 4/12: task error: Task 9: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp86jpqtsx
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 5/12: task error: Task 11: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp714ob_cl
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 6/12: task error: Task 13: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpis7o6qgs
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 7/12: task error: Task 15: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpghk4w5pz
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 8/12: task error: Task 17: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpbtnv1yaq
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 9/12: task error: Task 19: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmprofltqr5
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 10/12: task error: Task 21: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpl5pwyxb8
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 11/12: task error: Task 23: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-d3d4c474-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpbvm9n_50
+[33mWARNING [0m helpers:helpers.py:266 Failed to authorize charm. Attempt 12/12: task error: Task 25: status 'failed', return code 0, details:
+Message: The token provided is not valid. Please use a Vault token with the appropriate permissions.
+[1m[31mERROR   [0m helpers:helpers.py:273 Failed to authorize charm
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-d3d4c474-test-core --reset update-status-hook-interval
