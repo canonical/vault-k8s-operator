@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 import requests
-from hvac.exceptions import Forbidden, InternalServerError, InvalidRequest
+from hvac.exceptions import Forbidden, InternalServerError, InvalidPath, InvalidRequest
 
 from vault.vault_client import (
     AppRole,
@@ -290,6 +290,19 @@ def test_given_connection_error_when_is_active_then_return_false(patch_health_st
     patch_health_status.side_effect = requests.exceptions.ConnectionError()
     vault = VaultClient(url="http://whatever-url", ca_cert_path="whatever path")
     assert not vault.is_active_or_standby()
+
+
+@pytest.mark.parametrize(
+    "exception_raised",
+    [InvalidPath(), InternalServerError(), requests.exceptions.ConnectionError()],
+)
+@patch("hvac.api.secrets_engines.pki.Pki.list_roles")
+def test_given_vault_error_when_is_pki_role_created_then_return_false(
+    patch_list_roles: MagicMock, exception_raised: Exception
+):
+    patch_list_roles.side_effect = exception_raised
+    vault = VaultClient(url="http://whatever-url", ca_cert_path="whatever path")
+    assert not vault.is_pki_role_created(role="role", mount="mount")
 
 
 @pytest.mark.parametrize(
