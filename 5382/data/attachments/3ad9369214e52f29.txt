@@ -1,0 +1,113 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-47c3fa36-test-upgrade-first
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-47c3fa36-test-upgrade-first arch=amd64
+[32mINFO    [0m test_upgrade_first:test_upgrade_first.py:36 Deploying vault from Charmhub
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-47c3fa36-test-upgrade-first vault-k8s vault-k8s --channel 1.19/stable --constraints arch=amd64 --num-units 3 --revision 528 --trust
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-47c3fa36-test-upgrade-first root-token-key-vault-k8s --file /home/runner/snap/juju/common/tmpjhn5cqac
+[32mINFO    [0m helpers:helpers.py:190 Vault initialized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.253:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.70:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.145:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-47c3fa36-test-upgrade-first approle-token-vault-k8s --file /home/runner/snap/juju/common/tmpnhs9f35s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model jubilant-47c3fa36-test-upgrade-first approle-token-vault-k8s vault-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-47c3fa36-test-upgrade-first --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp3sfzyqyx
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: blocked (Please unseal Vault) -> blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: blocked (Please unseal Vault) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m helpers:helpers.py:217 Charm authorized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m test_upgrade_first:test_upgrade_first.py:55 Refreshing vault from built charm
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju refresh --model jubilant-47c3fa36-test-upgrade-first vault-k8s --path /home/runner/snap/juju/common/tmpdetzpbo5/_temp.charm
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m test_upgrade_first:test_upgrade_first.py:58 Waiting for vault to be blocked after refresh
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-k8s/2')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/2') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-k8s/1')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance () -> waiting (Waiting for the leader unit to share its address)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/1') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-k8s/0')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for the leader unit to share its address) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/0') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.181:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.18:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-47c3fa36-test-upgrade-first --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.38:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m test_upgrade_first:test_upgrade_first.py:71 Waiting for vault to be active after refresh
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: blocked (Please unseal Vault) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: blocked (Please unseal Vault) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-47c3fa36-test-upgrade-first --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-47c3fa36-test-upgrade-first --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-47c3fa36-test-upgrade-first to ../integration-logs/juju-debug-logs/jubilant-47c3fa36-test-upgrade-first-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-47c3fa36-test-upgrade-first --no-prompt --destroy-storage --force
