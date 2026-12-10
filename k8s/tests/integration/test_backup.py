@@ -11,6 +11,7 @@ import pytest
 from config import (
     APPLICATION_NAME,
     MINIO_APPLICATION_NAME,
+    MINIO_CHANNEL,
     MINIO_REVISION,
     MINIO_S3_ACCESS_KEY,
     MINIO_S3_SECRET_KEY,
@@ -51,7 +52,7 @@ def deploy(juju: jubilant.Juju, vault_charm_path: Path, skip_deploy: bool) -> Va
     )
     juju.deploy(
         MINIO_APPLICATION_NAME,
-        channel="ckf-1.9/stable",
+        channel=MINIO_CHANNEL,
         revision=MINIO_REVISION,
         config={
             "access-key": MINIO_S3_ACCESS_KEY,

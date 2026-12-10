@@ -2,7 +2,6 @@
 # See LICENSE file for licensing details.
 import json
 import logging
-import tempfile
 from collections import namedtuple
 from pathlib import Path
 
@@ -34,9 +33,9 @@ from helpers import (
     deploy_if_not_exists,
     deploy_vault,
     fast_forward,
+    get_ca_cert_file_location,
     get_leader_unit_name,
     get_unit_address,
-    get_vault_ca_certificate,
     get_vault_pki_intermediate_ca_common_name,
     get_vault_token_and_unseal_key,
     initialize_unseal_authorize_vault,
@@ -196,7 +195,19 @@ def test_given_vault_pki_relation_and_matching_common_name_configured_when_integ
         for relation in unit_data["relation-info"]
         if relation["endpoint"] == "certificates" and relation["related-endpoint"] == "vault-pki"
     )
-    certificates = json.loads(relation["application-data"]["certificates"])
+    app_data = relation.get("application-data", {})
+    if "certificates" not in app_data:
+        provider_unit = f"{APPLICATION_NAME}/0"
+        provider_data = json.loads(juju.cli("show-unit", provider_unit, "--format=json"))[
+            provider_unit
+        ]
+        provider_relation = next(
+            rel
+            for rel in provider_data["relation-info"]
+            if rel["endpoint"] == "vault-pki" and rel["related-endpoint"] == "certificates"
+        )
+        app_data = provider_relation["application-data"]
+    certificates = json.loads(app_data["certificates"])
     issued = next(
         certificate
         for certificate in certificates
@@ -251,15 +262,14 @@ def test_given_vault_tls_access_requirer_when_root_ca_received_then_status_is_ac
         )
 
     leader_name = get_leader_unit_name(juju, VAULT_TLS_ACCESS_REQUIRER_APPLICATION_NAME)
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".pem") as ca_file:
-        ca_file.write(get_vault_ca_certificate(juju, leader_name))
-        ca_file.flush()
-        vault = Vault(
-            url=f"https://{get_unit_address(juju, leader_name)}:8200",
-            ca_file_location=ca_file.name,
-        )
-        root_token, unseal_key = vault.initialize()
-        vault.unseal(unseal_key)
-        vault.wait_for_node_to_be_unsealed()
+    vault = Vault(
+        url=f"https://{get_unit_address(juju, leader_name)}:8200",
+        ca_file_location=get_ca_cert_file_location(
+            juju, VAULT_TLS_ACCESS_REQUIRER_APPLICATION_NAME
+        ),
+    )
+    root_token, unseal_key = vault.initialize()
+    vault.unseal(unseal_key)
+    vault.wait_for_node_to_be_unsealed()
 
     authorize_charm_and_wait(juju, root_token, app_name=VAULT_TLS_ACCESS_REQUIRER_APPLICATION_NAME)

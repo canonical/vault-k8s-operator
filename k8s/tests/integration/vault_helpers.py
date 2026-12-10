@@ -45,6 +45,19 @@ class Vault:
         )
         return root_token, recovery_key
 
+    def wait_for_api_available(self) -> None:
+        """Wait for the vault unit to answer health checks."""
+        timeout = 300
+        t0 = time.time()
+        while time.time() < t0 + timeout:
+            try:
+                self.client.sys.read_health_status()
+                return
+            except requests.exceptions.RequestException:
+                logger.debug("Vault is not yet available. Waiting...")
+                time.sleep(5)
+        raise TimeoutError("Timed out waiting for vault to be available.")
+
     def is_initialized(self) -> bool:
         """Check if the vault unit is initialized."""
         response = self.client.sys.read_health_status()

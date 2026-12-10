@@ -152,6 +152,7 @@ def initialize_vault_leader(juju: jubilant.Juju, app_name: str) -> Tuple[str, st
     """Initialize the leader vault unit and return the root token and unseal key."""
     leader_name = get_leader_unit_name(juju, app_name)
     vault = get_vault_client(juju, leader_name)
+    vault.wait_for_api_available()
     if not vault.is_initialized():
         root_token, key = vault.initialize()
         juju.add_secret(
@@ -481,8 +482,12 @@ def configure_s3_and_create_backup(
     if s3_tls_ca_chain is not None:
         s3_config["tls-ca-chain"] = base64.b64encode(s3_tls_ca_chain.encode()).decode()
     juju.config(S3_INTEGRATOR_APPLICATION_NAME, s3_config)
+    # Wait for Vault to process the new S3 parameters, not only for the S3 integrator.
     juju.wait(
-        lambda s: jubilant.all_active(s, S3_INTEGRATOR_APPLICATION_NAME),
+        lambda s: (
+            jubilant.all_active(s, S3_INTEGRATOR_APPLICATION_NAME)
+            and jubilant.all_agents_idle(s, APP_NAME, S3_INTEGRATOR_APPLICATION_NAME)
+        ),
         timeout=SHORT_TIMEOUT,
     )
 

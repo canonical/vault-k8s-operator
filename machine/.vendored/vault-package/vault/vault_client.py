@@ -675,6 +675,9 @@ class VaultClient:
             return role in existing_roles["data"]["keys"]
         except InvalidPath:
             return False
+        except (VaultError, RequestException) as e:
+            logger.error("Error while checking if the PKI role %s exists: %s", role, e)
+            return False
 
     def create_snapshot(self) -> requests.Response:
         """Create a snapshot of the Vault data."""

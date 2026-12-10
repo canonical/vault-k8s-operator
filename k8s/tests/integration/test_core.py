@@ -6,6 +6,7 @@ from pathlib import Path
 
 import jubilant
 import pytest
+from cryptography import x509
 
 from config import (
     APPLICATION_NAME,
@@ -23,9 +24,10 @@ from helpers import (
     crash_pod,
     deploy_vault,
     fast_forward,
+    get_ca_cert_file_location,
     get_leader_unit_name,
+    get_served_certificate,
     get_unit_status_messages,
-    get_vault_ca_certificate,
     get_vault_client,
     get_vault_token_and_unseal_key,
     initialize_vault_leader,
@@ -203,7 +205,7 @@ def test_given_application_is_deployed_when_self_signed_certificates_integrated_
         )
 
     leader_name = get_leader_unit_name(juju, APPLICATION_NAME)
-    initial_ca_cert = get_vault_ca_certificate(juju, leader_name)
+    initial_issuer = get_served_certificate(juju, leader_name).issuer
 
     juju.integrate(
         f"{APPLICATION_NAME}:tls-certificates-access",
@@ -222,8 +224,8 @@ def test_given_application_is_deployed_when_self_signed_certificates_integrated_
             timeout=SHORT_TIMEOUT,
         )
 
-    final_ca_cert = get_vault_ca_certificate(juju, leader_name)
-    assert initial_ca_cert != final_ca_cert
+    final_issuer = get_served_certificate(juju, leader_name).issuer
+    assert initial_issuer != final_issuer
 
     with fast_forward(juju, JUJU_FAST_INTERVAL):
         unseal_all_vault_units(juju, deploy.unseal_key, deploy.root_token)
@@ -238,8 +240,10 @@ def test_given_tls_certificates_integrated_when_vault_ca_certificate_is_returned
     juju: jubilant.Juju, deploy: VaultInit
 ):
     leader_name = get_leader_unit_name(juju, APPLICATION_NAME)
-    ca_cert = get_vault_ca_certificate(juju, leader_name)
-    assert ca_cert
+    ca_file_location = get_ca_cert_file_location(juju)
+    assert ca_file_location
+    provider_ca = x509.load_pem_x509_certificate(Path(ca_file_location).read_bytes())
+    get_served_certificate(juju, leader_name).verify_directly_issued_by(provider_ca)
 
 
 @pytest.mark.abort_on_fail
@@ -272,13 +276,11 @@ def test_given_tls_certificates_integrated_when_vault_unit_crashes_then_vault_us
             timeout=1200,
         )
 
-    # The recovered unit must serve Vault over the provider-issued TLS CA,
-    # i.e. the same CA as the rest of the cluster, rather than a self-signed one.
-    leader_name = get_leader_unit_name(juju, APPLICATION_NAME)
-    leader_ca_cert = get_vault_ca_certificate(juju, leader_name)
-    recovered_ca_cert = get_vault_ca_certificate(juju, crashed_unit_name)
-    assert recovered_ca_cert
-    assert recovered_ca_cert == leader_ca_cert
+    # The recovered unit must serve a certificate issued by the TLS provider, not a self-signed one.
+    ca_file_location = get_ca_cert_file_location(juju)
+    assert ca_file_location
+    provider_ca = x509.load_pem_x509_certificate(Path(ca_file_location).read_bytes())
+    get_served_certificate(juju, crashed_unit_name).verify_directly_issued_by(provider_ca)
 
 
 @pytest.mark.abort_on_fail
@@ -286,7 +288,7 @@ def test_given_tls_access_relation_destroyed_then_self_signed_cert_created(
     juju: jubilant.Juju, deploy: VaultInit
 ):
     leader_name = get_leader_unit_name(juju, APPLICATION_NAME)
-    initial_ca_cert = get_vault_ca_certificate(juju, leader_name)
+    initial_issuer = get_served_certificate(juju, leader_name).issuer
 
     juju.remove_relation(
         f"{APPLICATION_NAME}:tls-certificates-access",
@@ -302,8 +304,8 @@ def test_given_tls_access_relation_destroyed_then_self_signed_cert_created(
             timeout=SHORT_TIMEOUT,
         )
 
-    final_ca_cert = get_vault_ca_certificate(juju, leader_name)
-    assert initial_ca_cert != final_ca_cert
+    final_issuer = get_served_certificate(juju, leader_name).issuer
+    assert initial_issuer != final_issuer
 
     with fast_forward(juju, JUJU_FAST_INTERVAL):
         unseal_all_vault_units(juju, deploy.unseal_key, deploy.root_token)
