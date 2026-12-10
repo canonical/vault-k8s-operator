@@ -1,2 +1,0 @@
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a51d3c76-test-core --format json
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model jubilant-a51d3c76-test-core --format json --unit vault-k8s/0 -- 'cat /var/lib/juju/storage/certs/0/ca.pem'

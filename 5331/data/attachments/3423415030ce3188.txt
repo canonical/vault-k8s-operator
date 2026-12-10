@@ -1,5 +1,0 @@
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-c649a5ae-test-backup
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-c649a5ae-test-backup arch=amd64
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-c649a5ae-test-backup --format json
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-c649a5ae-test-backup /home/runner/snap/juju/common/tmp8ewt6yef/_temp.charm vault-k8s --constraints arch=amd64 --num-units 3 --resource vault-image=ghcr.io/canonical/vault:2.0.0 --trust
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-c649a5ae-test-backup s3-integrator --channel stable --revision 146 --trust
