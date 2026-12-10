@@ -1,0 +1,61 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model jubilant-bcd5571b-test-core vault-k8s cpu-request=0.75 memory-request=1Gi cpu-limit=2 memory-limit=2Gi
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: active () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: active () -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance (stopping charm software) -> waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> unknown (agent lost, see 'juju show-status-log vault-k8s/2')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/2') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-k8s/1')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance () -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/1') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for resources patch to be ready. Please monitor the logs for errors.) -> maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-k8s/0')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: unknown (agent lost, see 'juju show-status-log vault-k8s/0') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for vault to be available) -> blocked (Please unseal Vault)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-bcd5571b-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.114:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.17:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.109:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-bcd5571b-test-core approle-token-vault-k8s --file /home/runner/snap/juju/common/tmplgo80q0j
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju secrets --model jubilant-bcd5571b-test-core --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju show-secret --model jubilant-bcd5571b-test-core approle-token-vault-k8s --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju update-secret --model jubilant-bcd5571b-test-core secret:qtol8jvm40qor1gpj8j0 --file /home/runner/snap/juju/common/tmpr0zn664z
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model jubilant-bcd5571b-test-core approle-token-vault-k8s vault-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-bcd5571b-test-core --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmp6epdqe2x
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-bcd5571b-test-core update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-bcd5571b-test-core --reset update-status-hook-interval
+[32mINFO    [0m helpers:helpers.py:217 Charm authorized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-bcd5571b-test-core --reset update-status-hook-interval
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
