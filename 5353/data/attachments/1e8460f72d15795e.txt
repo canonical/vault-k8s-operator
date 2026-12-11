@@ -1,2 +1,0 @@
-[32mINFO    [0m conftest:conftest.py:62 juju-crashdump not installed; skipping crashdump for model jubilant-a36001ca-test-autounseal
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-a36001ca-test-autounseal --no-prompt --destroy-storage --force
