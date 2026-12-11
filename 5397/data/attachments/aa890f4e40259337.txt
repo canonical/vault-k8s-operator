@@ -1,0 +1,20 @@
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/events "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/modeloperator-6859ffbdcd-kgrzf/log?timestamps=false&container=juju-operator&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/self-signed-certificates-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/self-signed-certificates-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/tls-certificates-requirer-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/tls-certificates-requirer-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-0/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-1/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-1/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-1/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-2/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-2/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ce429bf3-test-pki/pods/vault-k8s-2/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m conftest:conftest.py:119 Wrote Kubernetes diagnostics for namespace jubilant-ce429bf3-test-pki to ../integration-logs/juju-debug-logs/jubilant-ce429bf3-test-pki-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-ce429bf3-test-pki --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-ce429bf3-test-pki to ../integration-logs/juju-debug-logs/jubilant-ce429bf3-test-pki-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-ce429bf3-test-pki --no-prompt --destroy-storage --force
