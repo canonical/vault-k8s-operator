@@ -1,0 +1,44 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-639a362f-test-autounseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-639a362f-test-autounseal --reset update-status-hook-interval
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: DELETE https://127.0.0.1:6443/api/v1/namespaces/jubilant-639a362f-test-autounseal/pods/vault-b-0 "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: DELETE https://127.0.0.1:6443/api/v1/namespaces/jubilant-639a362f-test-autounseal/pods/vault-b-1 "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: DELETE https://127.0.0.1:6443/api/v1/namespaces/jubilant-639a362f-test-autounseal/pods/vault-b-2 "HTTP/1.1 200 OK"
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-639a362f-test-autounseal update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b] status: maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/0] status: maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/1] status: maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-b/2] status: maintenance (stopping charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/0] status changed: maintenance (stopping charm software) -> unknown (agent lost, see 'juju show-status-log vault-b/0')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: maintenance (stopping charm software) -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: maintenance () -> unknown (agent lost, see 'juju show-status-log vault-b/1')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: maintenance () -> unknown (agent lost, see 'juju show-status-log vault-b/2')
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/0] status changed: unknown (agent lost, see 'juju show-status-log vault-b/0') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: unknown (agent lost, see 'juju show-status-log vault-b/2') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: unknown (agent lost, see 'juju show-status-log vault-b/1') -> maintenance ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/0] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/0] status changed: waiting (Waiting for vault to be available) -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b] status changed: maintenance () -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: maintenance () -> waiting (Waiting for vault to be available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: waiting (Waiting for vault to be available) -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: waiting (Waiting for vault to be available) -> waiting (Waiting for Vault to become available)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/2] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/1] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-b/0] status changed: waiting (Waiting for Vault to become available) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-639a362f-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-639a362f-test-autounseal --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-639a362f-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju secrets --model jubilant-639a362f-test-autounseal --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju show-secret --model jubilant-639a362f-test-autounseal root-token-key-vault-b --format json --reveal
+[32mINFO    [0m vault_helpers:vault_helpers.py:128 Expected number of nodes are part of the raft cluster: 3/3
