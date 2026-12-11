@@ -732,6 +732,30 @@ class TestCharmTLS:
             assert os.path.exists(ca_cert_path)
             assert open(ca_cert_path).read() == str(certificate)
 
+    @patch(f"{VAULT_MANAGERS_PATH}.generate_certificate")
+    def test_given_certs_storage_not_available_when_certificate_access_relation_broken_then_self_signed_certificates_not_configured(
+        self, patch_generate_certificate: MagicMock
+    ):
+        peer_relation = testing.PeerRelation(
+            endpoint="vault-peers",
+            interface="vault-peer",
+            local_unit_data={"node_api_address": "http://1.2.3.4"},
+        )
+        certificates_relation = testing.Relation(
+            endpoint="tls-certificates-access",
+            interface="tls-certificates",
+            remote_app_name="some-tls-provider",
+        )
+        state_in = testing.State(
+            containers=[testing.Container(name="vault", can_connect=True)],
+            leader=True,
+            relations=[peer_relation, certificates_relation],
+        )
+
+        self.ctx.run(self.ctx.on.relation_broken(certificates_relation), state_in)
+
+        patch_generate_certificate.assert_not_called()
+
     @patch("vault.vault_client.VaultClient.enable_audit_device", new=Mock)
     @patch("vault.vault_client.VaultClient.is_active", new=Mock)
     @patch("vault.vault_client.VaultClient.is_seal_type_transit", new=Mock(return_value=False))
