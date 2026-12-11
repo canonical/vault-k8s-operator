@@ -149,6 +149,7 @@ class TestCharmCollectUnitStatus(VaultCharmFixtures):
                 "needs_migration.return_value": False,
                 "is_seal_type_transit.return_value": False,
                 "is_active_or_standby.return_value": True,
+                "is_pki_role_created.return_value": True,
             },
         )
         approle_secret = testing.Secret(
@@ -178,6 +179,58 @@ class TestCharmCollectUnitStatus(VaultCharmFixtures):
         state_out = self.ctx.run(self.ctx.on.collect_unit_status(), state_in)
 
         assert isinstance(state_out.unit_status, ActiveStatus)
+
+    def test_given_vault_pki_relation_and_pki_not_yet_configured_when_collect_unit_status_then_status_is_waiting(  # noqa: E501
+        self,
+    ):
+        self.mock_tls.configure_mock(
+            **{
+                "tls_file_available_in_charm.return_value": True,
+                "ca_certificate_secret_exists.return_value": True,
+                "tls_file_pushed_to_workload.return_value": True,
+            },
+        )
+        self.mock_vault.configure_mock(
+            **{
+                "is_api_available.return_value": True,
+                "is_initialized.return_value": True,
+                "is_sealed.return_value": False,
+                "needs_migration.return_value": False,
+                "is_seal_type_transit.return_value": False,
+                "is_active_or_standby.return_value": True,
+                "is_pki_role_created.return_value": False,
+            },
+        )
+        approle_secret = testing.Secret(
+            label="vault-approle-auth-details",
+            tracked_content={"role-id": "role id", "secret-id": "secret id"},
+        )
+        container = testing.Container(
+            name="vault",
+            can_connect=True,
+        )
+        peer_relation = testing.PeerRelation(
+            endpoint="vault-peers",
+            local_app_data={"leader_node_api_address": "https://1.2.3.9:8200"},
+        )
+        pki_relation = testing.Relation(
+            endpoint="vault-pki",
+            interface="tls-certificates",
+        )
+        state_in = testing.State(
+            containers=[container],
+            relations=[peer_relation, pki_relation],
+            secrets=[approle_secret],
+            leader=True,
+            config={"pki_ca_common_name": "domain.com"},
+        )
+
+        state_out = self.ctx.run(self.ctx.on.collect_unit_status(), state_in)
+
+        assert state_out.unit_status == WaitingStatus(
+            "Waiting for the PKI secrets engine to be configured"
+        )
+        self.mock_vault.is_pki_role_created.assert_called_with(role="charm", mount="charm-pki")
 
     def test_given_invalid_pki_ca_key_type_when_collect_unit_status_then_status_is_blocked(self):
         relation = testing.Relation(
