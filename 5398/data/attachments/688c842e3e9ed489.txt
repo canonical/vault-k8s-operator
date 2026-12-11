@@ -1,0 +1,89 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-82c09b21-test-cos
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-82c09b21-test-cos arch=amd64
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-82c09b21-test-cos /home/runner/snap/juju/common/tmp8q6rtx44/_temp.charm vault-k8s --constraints arch=amd64 --num-units 3 --resource vault-image=ghcr.io/canonical/vault:2.0.0 --trust
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (agent initialising) -> waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (agent initialising) -> maintenance (installing charm software)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: maintenance (installing charm software) -> waiting (Waiting for peer relation)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: maintenance (installing charm software) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for peer relation) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: maintenance (installing charm software) -> waiting (Waiting for peer relation)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: maintenance (installing charm software) -> waiting (Waiting for peer relation)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for peer relation) -> waiting (Waiting for the leader unit to share its address)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for peer relation) -> waiting (Waiting for the leader unit to share its address)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/0] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for the leader unit to share its address) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for the leader unit to share its address) -> waiting (Waiting for CA certificate to be accessible in the charm)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: waiting (Waiting for CA certificate to be accessible in the charm) -> blocked (Please initialize Vault or integrate with an auto-unseal provider)
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-82c09b21-test-cos root-token-key-vault-k8s --file /home/runner/snap/juju/common/tmpnc957vhw
+[32mINFO    [0m helpers:helpers.py:190 Vault initialized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-82c09b21-test-cos update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.33:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.6:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-82c09b21-test-cos --format json
+[32mINFO    [0m vault_helpers:vault_helpers.py:99 Unsealed vault unit: https://10.1.0.130:8200.
+[32mINFO    [0m vault_helpers:vault_helpers.py:83 Vault unit is unsealed.
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-secret --model jubilant-82c09b21-test-cos approle-token-vault-k8s --file /home/runner/snap/juju/common/tmpnvxl7oif
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju grant-secret --model jubilant-82c09b21-test-cos approle-token-vault-k8s vault-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-82c09b21-test-cos --format json vault-k8s/leader authorize-charm --wait 120s --params /home/runner/snap/juju/common/tmpx4oslj3e
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-82c09b21-test-cos update-status-hook-interval=20s
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: blocked (Please authorize charm (see `authorize-charm` action))
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/1] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [vault-k8s/2] status changed: blocked (Please authorize charm (see `authorize-charm` action)) -> active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-82c09b21-test-cos --reset update-status-hook-interval
+[32mINFO    [0m helpers:helpers.py:217 Charm authorized
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-82c09b21-test-cos --reset update-status-hook-interval
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-82c09b21-test-cos prometheus-k8s --channel 1/stable --revision 247 --trust
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-82c09b21-test-cos loki-k8s --channel 1/stable --revision 199 --trust
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [loki-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [loki-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [prometheus-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [prometheus-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model jubilant-82c09b21-test-cos vault-k8s:metrics-endpoint prometheus-k8s:metrics-endpoint
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [loki-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [loki-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [prometheus-k8s] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [prometheus-k8s/0] status: waiting (installing agent)
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [prometheus-k8s] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [prometheus-k8s/0] status changed: waiting (installing agent) -> waiting (agent initialising)
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [prometheus-k8s] status changed: waiting (agent initialising) -> active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1880 [prometheus-k8s/0] status changed: waiting (agent initialising) -> active ()

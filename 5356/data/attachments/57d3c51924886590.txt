@@ -1,3 +1,0 @@
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-ae19e660-test-cos --limit 0
-[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-ae19e660-test-cos to ../integration-logs/juju-debug-logs/jubilant-ae19e660-test-cos-juju-debug.log
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-ae19e660-test-cos --no-prompt --destroy-storage --force

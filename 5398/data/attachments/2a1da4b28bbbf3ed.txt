@@ -1,0 +1,10 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju config --model jubilant-6076bb2a-test-pki-self-signed vault-k8s pki_ca_common_name=example.com pki_allow_subdomains=true
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju integrate --model jubilant-6076bb2a-test-pki-self-signed vault-k8s:vault-pki tls-certificates-requirer:certificates
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-6076bb2a-test-pki-self-signed update-status-hook-interval=20s
+[31m[1mERROR   [0m jubilant.wait:_juju.py:1875 [tls-certificates-requirer] status: error (crash loop backoff: back-off 2m40s restarting failed container=charm pod=tls-certificates-requirer-0_jubilant-6076bb2a-test-pki-self-signed(e18bffee-e708-47d2-8992-aad8817a046a))
+[31m[1mERROR   [0m jubilant.wait:_juju.py:1875 [tls-certificates-requirer/0] status: error (crash loop backoff: back-off 2m40s restarting failed container=charm pod=tls-certificates-requirer-0_jubilant-6076bb2a-test-pki-self-signed(e18bffee-e708-47d2-8992-aad8817a046a))
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/0] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/1] status: active ()
+[32mINFO    [0m jubilant.wait:_juju.py:1875 [vault-k8s/2] status: active ()
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-6076bb2a-test-pki-self-signed --reset update-status-hook-interval

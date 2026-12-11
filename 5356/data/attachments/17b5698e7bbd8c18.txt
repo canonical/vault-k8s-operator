@@ -1,2 +1,0 @@
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-be07f7c2-test-core --format json
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju exec --model jubilant-be07f7c2-test-core --format json --unit vault-k8s/1 -- 'for id in $(storage-list certs); do cat "$(storage-get -s "$id" location)/ca.pem"; done'
