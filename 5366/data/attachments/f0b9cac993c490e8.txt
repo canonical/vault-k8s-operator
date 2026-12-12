@@ -1,4 +1,0 @@
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a876ec71-test-core --format json
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a876ec71-test-core --format json
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-a876ec71-test-core --format json self-signed-certificates/0 get-ca-certificate --wait 60s
-[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-a876ec71-test-core --format json
