@@ -1,0 +1,90 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju add-model --no-switch jubilant-5e733891-test-upgrade-latest
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju set-model-constraints --model jubilant-5e733891-test-upgrade-latest arch=amd64
+[32mINFO    [0m test_upgrade_latest:test_upgrade_latest.py:34 Deploying vault from Charmhub
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju deploy --model jubilant-5e733891-test-upgrade-latest vault-k8s vault-k8s --channel 1.18/stable --constraints arch=amd64 --num-units 3 --trust
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-5e733891-test-upgrade-latest update-status-hook-interval=20s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju status --model jubilant-5e733891-test-upgrade-latest --format json
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju model-config --model jubilant-5e733891-test-upgrade-latest --reset update-status-hook-interval
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/events "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/modeloperator-b7dc6f6d9-fftx9/log?timestamps=false&container=juju-operator&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-0/charm: container "charm" in pod "vault-k8s-0" is waiting to start: PodInitializing
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-0/log?timestamps=false&container=vault&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-0/vault: container "vault" in pod "vault-k8s-0" is waiting to start: PodInitializing
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-1/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-1/log?timestamps=false&container=charm&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-1/charm: container "charm" in pod "vault-k8s-1" is waiting to start: PodInitializing
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-1/log?timestamps=false&container=vault&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-1/vault: container "vault" in pod "vault-k8s-1" is waiting to start: PodInitializing
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-2/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-2/log?timestamps=false&container=charm&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-2/charm: container "charm" in pod "vault-k8s-2" is waiting to start: PodInitializing
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-5e733891-test-upgrade-latest/pods/vault-k8s-2/log?timestamps=false&container=vault&follow=false "HTTP/1.1 400 Bad Request"
+[33mWARNING [0m conftest:conftest.py:118 Failed to get logs of vault-k8s-2/vault: container "vault" in pod "vault-k8s-2" is waiting to start: PodInitializing
+[32mINFO    [0m conftest:conftest.py:119 Wrote Kubernetes diagnostics for namespace jubilant-5e733891-test-upgrade-latest to ../integration-logs/juju-debug-logs/jubilant-5e733891-test-upgrade-latest-k8s
+[32mINFO    [0m conftest:conftest.py:71 juju-crashdump not installed; skipping crashdump for model jubilant-5e733891-test-upgrade-latest
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-5e733891-test-upgrade-latest --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-5e733891-test-upgrade-latest to ../integration-logs/juju-debug-logs/jubilant-5e733891-test-upgrade-latest-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-5e733891-test-upgrade-latest --no-prompt --destroy-storage --force
