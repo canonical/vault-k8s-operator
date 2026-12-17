@@ -1,0 +1,13 @@
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/events "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/modeloperator-55dbd785f6-5n4nc/log?timestamps=false&container=juju-operator&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-b-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-b-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-b-0/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-k8s-0/log?timestamps=false&container=charm-init&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-k8s-0/log?timestamps=false&container=charm&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m httpx2:_client.py:1079 HTTP Request: GET https://127.0.0.1:6443/api/v1/namespaces/jubilant-ae3ccceb-test-autounseal/pods/vault-k8s-0/log?timestamps=false&container=vault&follow=false "HTTP/1.1 200 OK"
+[32mINFO    [0m conftest:conftest.py:119 Wrote Kubernetes diagnostics for namespace jubilant-ae3ccceb-test-autounseal to ../integration-logs/juju-debug-logs/jubilant-ae3ccceb-test-autounseal-k8s
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju debug-log --model jubilant-ae3ccceb-test-autounseal --limit 0
+[32mINFO    [0m pytest-jubilant:_main.py:283 Wrote full `juju debug-log` for model jubilant-ae3ccceb-test-autounseal to ../integration-logs/juju-debug-logs/jubilant-ae3ccceb-test-autounseal-juju-debug.log
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju destroy-model jubilant-ae3ccceb-test-autounseal --no-prompt --destroy-storage --force
