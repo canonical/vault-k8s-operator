@@ -1,0 +1,2 @@
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-5f3a9936-test-kv --format json vault-kv-requirer-a/0 create-secret --wait 30s --params /home/runner/snap/juju/common/tmpfo89uqf_
+[32mINFO    [0m jubilant:_juju.py:551 cli: juju run --model jubilant-5f3a9936-test-kv --format json vault-kv-requirer-a/0 get-secret --wait 30s --params /home/runner/snap/juju/common/tmpotx3m9k2
